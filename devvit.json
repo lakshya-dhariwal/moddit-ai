@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "moddit--ai",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Open Moddit AI Studio",
+        "description": "Prompt, publish, and monitor working Devvit agents for this subreddit.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onPostCreate": "/internal/triggers/on-post-create",
+    "onCommentCreate": "/internal/triggers/on-comment-create"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    },
+    "redis": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "api.openai.com",
+        "api.minimax.chat",
+        "generativelanguage.googleapis.com",
+        "openrouter.ai",
+	"api.pioneer.ai"
+      ]
+    }
+  },
+  "settings": {
+    "global": {
+      "openaiApiKey": {
+        "type": "string",
+        "label": "AI provider API key",
+        "isSecret": true
+      },
+      "openaiBaseUrl": {
+        "type": "string",
+        "label": "AI provider base URL",
+        "defaultValue": "https://api.openai.com/v1"
+      },
+      "llmModelName": {
+        "type": "string",
+        "label": "LLM model name",
+        "defaultValue": "gpt-4o-mini"
+      }
+    }
+  },
+  "dev": {
+    "subreddit": "moddit__ai_dev"
+  }
+}

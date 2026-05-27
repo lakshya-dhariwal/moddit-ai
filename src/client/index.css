@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --bg-0: #141414;
+  --bg-1: #1a1a1a;
+  --bg-2: #222222;
+  --bg-3: #2a2a2a;
+  --bg-surface: #1e1e1e;
+  --bg-hover: #2f2f2f;
+  --text-0: #f0ece4;
+  --text-1: #d4cfc6;
+  --text-2: #9b9590;
+  --text-3: #6b6560;
+  --amber: #cf8f3e;
+  --amber-dim: rgba(207, 143, 62, 0.12);
+  --green: #4caf6a;
+  --green-dim: rgba(76, 175, 106, 0.12);
+  --red: #c45c55;
+  --red-dim: rgba(196, 92, 85, 0.12);
+  --blue: #5a9bcf;
+  --blue-dim: rgba(90, 155, 207, 0.12);
+  --purple: #8b7ec8;
+  --purple-dim: rgba(139, 126, 200, 0.12);
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.1);
+
+  color: var(--text-1);
+  background: var(--bg-0);
+  font-family:
+    'Inter',
+    'Segoe UI',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-gutter: stable;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(circle at top, rgba(207, 143, 62, 0.08), transparent 28%),
+    linear-gradient(180deg, var(--bg-0) 0%, #111111 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.studio-scroll {
+  scrollbar-gutter: stable both-edges;
+}
+
+.studio-scroll::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+.studio-scroll::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.studio-scroll::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  border: 3px solid rgba(0, 0, 0, 0);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  background-clip: padding-box;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+  background-clip: padding-box;
+}
+
+.agent-avatar > svg {
+  width: 68% !important;
+  height: 68% !important;
+  display: block;
+  overflow: visible;
+}
